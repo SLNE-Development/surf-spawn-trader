@@ -2,6 +2,7 @@ package dev.slne.surf.spawntrader.schedule
 
 import dev.slne.surf.spawntrader.service.traderVisibilityService
 import dev.slne.surf.core.api.SurfCoreApi
+import org.bukkit.Bukkit
 import org.bukkit.World
 import org.bukkit.command.CommandSender
 
@@ -18,8 +19,8 @@ object TraderSchedule {
 
     private const val TICKS_PER_SECOND = 20L
 
-    /** The world whose time drives the schedule: always the overworld, never the nether or the end. */
-    val world: World get() = TraderDimension.OVERWORLD.worldOrThrow()
+    /** The world whose time drives the schedule: the server's main world, the overworld. */
+    val world: World get() = Bukkit.getWorlds().first()
 
     /** The number of the current Minecraft day of the overworld. */
     fun currentDay(): Int = (world.fullTime / TICKS_PER_DAY).toInt()
