@@ -15,7 +15,7 @@ data class TraderLocation(
     @Comment("Unique name of this location; the NPC is called spawn_trader_<name>.")
     val name: String = "",
     @Comment("Key of the world the location lies in, e.g. minecraft:overworld, minecraft:the_nether or a custom world's key.")
-    val world: String = OVERWORLD_KEY,
+    val world: Key = OVERWORLD_KEY,
     val x: Double = 0.0,
     val y: Double = 0.0,
     val z: Double = 0.0,
@@ -25,18 +25,16 @@ data class TraderLocation(
     /** The unique name of the NPC standing here. */
     val npcName: String get() = "$NPC_NAME_PREFIX${name.lowercase()}"
 
-    /** This location in its world, or `null` if [world] is no valid key or that world is not loaded. */
-    fun toLocation(): Location? {
-        if (!Key.parseable(world)) return null
-        return Bukkit.getWorld(Key.key(world))?.let { Location(it, x, y, z, yaw, pitch) }
-    }
+    /** This location in its world, or `null` if [world] is not loaded. */
+    fun toLocation(): Location? =
+        Bukkit.getWorld(world)?.let { Location(it, x, y, z, yaw, pitch) }
 
     companion object {
         /** Prefix of the unique names of all trader NPCs. */
         const val NPC_NAME_PREFIX = "spawn_trader_"
 
         /** Key of the server's main world, the overworld. */
-        const val OVERWORLD_KEY = "minecraft:overworld"
+        val OVERWORLD_KEY: Key = Key.key("minecraft", "overworld")
 
         /** The locations written to a new config file. */
         val DEFAULTS = listOf(

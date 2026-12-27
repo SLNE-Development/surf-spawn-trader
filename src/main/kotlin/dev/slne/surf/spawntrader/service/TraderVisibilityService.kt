@@ -100,7 +100,7 @@ class TraderVisibilityService {
             val location = traderLocation.toLocation()
             if (location == null) {
                 plugin.logger.warning(
-                    "Trader ${traderLocation.name} not spawned: world ${traderLocation.world} is no valid key or not loaded"
+                    "Trader ${traderLocation.name} not spawned: world ${traderLocation.world.asString()} is not loaded"
                 )
                 return@forEach
             }
